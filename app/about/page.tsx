@@ -38,7 +38,7 @@ export default function AboutPage() {
         <TransitionLink href={ABOUT.cta.cv.href} className={styles.btn}>
           {ABOUT.cta.cv.label}
         </TransitionLink>
-        <a href={ABOUT.cta.pdf.href} className={`${styles.btn} ${styles.btnGhost}`} download>
+        <a href={ABOUT.cta.pdf.href} className={`${styles.btn} ${styles.btnGhost}`} download="CV-Dominik-Pawlikowski.pdf">
           {ABOUT.cta.pdf.label}
         </a>
       </div>

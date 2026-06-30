@@ -56,9 +56,17 @@ export function useAudioEngine() {
     txGain:      InstanceType<ToneType["Gain"]>;
   } | null>(null);
 
+  // Pre-warm the dynamic import so toneModule is already resolved by the
+  // time the user taps the sound button. iOS Safari gates AudioContext.resume()
+  // to the user-gesture call stack — the fewer awaits between the tap and
+  // Tone.start(), the more reliably we stay inside that window.
+  useEffect(() => { getTone(); }, []);
+
   const build = useCallback(async () => {
     const Tone = await getTone();
-    await Tone.start();
+    // Tone.start() is intentionally NOT called here. enable() calls it first,
+    // synchronously-ish (pre-warmed import = no network await), so iOS
+    // Safari still considers it within the user-gesture context.
 
     const limiter    = new Tone.Limiter(-4).toDestination();
     const masterGain = new Tone.Gain(0).connect(limiter);

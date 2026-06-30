@@ -26,6 +26,7 @@ export default function Nav() {
           onMouseEnter={() => globalUiTick(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
+          aria-label="Open site index"
         >
           [&nbsp;INDEX&nbsp;]
         </button>

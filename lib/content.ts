@@ -73,18 +73,32 @@ export const CHAPTERS = [
   },
 ] as const;
 
-export const CONTACT = {
+export interface ContactLink {
+  label: string;
+  href: string;
+  download?: string;
+}
+
+export const CONTACT: {
+  eyebrow: string;
+  eyebrowSub: string;
+  name: string;
+  title: string;
+  links: ContactLink[];
+  availability: string;
+} = {
   eyebrow: "9. Contact",
   eyebrowSub: "Let's connect",
   name: "Dominik\nPawlikowski",
   title: "Senior Frontend & Product Engineer",
   links: [
-    { label: "GitHub",   href: "https://github.com/dpawlikowski" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/dominikpawlikowski" },
-    { label: "Email",    href: "mailto:dpawlikowski0@gmail.com" },
+    { label: "GitHub",      href: "https://github.com/dpawlikowski" },
+    { label: "LinkedIn",    href: "https://www.linkedin.com/in/dominikpawlikowski" },
+    { label: "Email",       href: "mailto:dpawlikowski0@gmail.com" },
+    { label: "Download CV", href: "/cv/CV%20Dominik%20Pawlikowski.pdf", download: "CV-Dominik-Pawlikowski.pdf" },
   ],
   availability: "Based in Wrocław, Poland\nAvailable for new opportunities",
-} as const;
+};
 
 export const ABOUT = {
   headline: "About me",
@@ -103,7 +117,7 @@ export const ABOUT = {
   },
   cta: {
     cv:  { label: "Read full CV", href: "/cv" },
-    pdf: { label: "Download PDF", href: "/cv.pdf" },
+    pdf: { label: "Download PDF", href: "/cv/CV%20Dominik%20Pawlikowski.pdf" },
   },
 } as const;
 

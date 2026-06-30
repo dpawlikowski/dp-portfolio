@@ -26,10 +26,11 @@ export default function ContactPage() {
             href={link.href}
             target={link.href.startsWith("http") ? "_blank" : undefined}
             rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            download={link.download}
             className={styles.link}
           >
             <span className={styles.linkLabel}>{link.label}</span>
-            <span className={styles.linkArrow} aria-hidden="true">↗</span>
+            <span className={styles.linkArrow} aria-hidden="true">{link.download ? "↓" : "↗"}</span>
           </a>
         ))}
       </nav>

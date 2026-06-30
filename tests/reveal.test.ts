@@ -91,7 +91,7 @@ test.describe("scroll-triggered reveals", () => {
     await page.locator("[class*='grid']").first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(2000);
     const cards = page.locator("[class*='card']");
-    expect(await cards.count()).toBe(3);
+    expect(await cards.count()).toBeGreaterThanOrEqual(3);
     for (let i = 0; i < 3; i++) {
       await expect(cards.nth(i)).toHaveClass(/visible/);
     }

@@ -25,9 +25,10 @@ export default function ChapterContact() {
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              download={link.download}
               className={styles.link}
             >
-              {link.label} <span className={styles.ar} aria-hidden="true">↗</span>
+              {link.label} <span className={styles.ar} aria-hidden="true">{link.download ? "↓" : "↗"}</span>
             </a>
           ))}
         </nav>

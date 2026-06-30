@@ -17,7 +17,7 @@ export default function CVPage() {
       <div className={`${styles.header} reveal`}>
         <h1 className={styles.headline}>Dominik Pawlikowski</h1>
         <p className={styles.title}>Senior Frontend & Product Engineer</p>
-        <a href="/cv.pdf" download className={styles.download}>
+        <a href="/cv/CV%20Dominik%20Pawlikowski.pdf" download="CV-Dominik-Pawlikowski.pdf" className={styles.download}>
           Download PDF ↓
         </a>
       </div>
