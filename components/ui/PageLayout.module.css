@@ -1,0 +1,11 @@
+.main {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-top: 90px; /* nav height */
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--pad);
+}

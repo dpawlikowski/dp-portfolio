@@ -1,0 +1,24 @@
+.counter {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-align: right;
+}
+
+.counter b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+:global(body.is-dark) .counter {
+  color: var(--dark-muted);
+}
+
+:global(body.is-dark) .counter b {
+  color: var(--dark-ink);
+}
+
+@media (max-width: 720px) {
+  .counter { display: none; }
+}

@@ -1,0 +1,31 @@
+.quad {
+  position: relative;
+  min-height: 96vh;
+}
+
+.quadGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.qlabel {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.qTl { top: 9%;    left: 24%; }
+.qTr { top: 9%;    right: 24%; }
+.qBl { bottom: 9%; left: 24%; }
+.qBr { bottom: 9%; right: 24%; }
+
+@media (max-width: 720px) {
+  .qTl { top: 4%;    left: 4%; }
+  .qTr { top: 4%;    right: 4%; }
+  .qBl { bottom: 4%; left: 4%; }
+  .qBr { bottom: 4%; right: 4%; }
+}

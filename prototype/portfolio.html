@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dominik Pawlikowski — I map complexity into products people understand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F5F3;
+    --ink: #101010;
+    --muted: #6b6b6b;
+    --faint: #b9b9b6;
+    --line: rgba(16,16,16,0.15);
+    --accent: #2f6bff;
+    --sans: "Satoshi","Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono: "IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --maxw: 1180px;
+    --pad: clamp(20px, 5vw, 64px);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.4;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:color .6s ease;
+  }
+  body.is-dark{ color:#EDEFF6; }
+  body.is-dark{ --muted:#9aa3b5; --line:rgba(237,239,246,0.18); }
+
+  /* ---- WebGL canvas (fixed background) ---- */
+  #webgl{
+    position:fixed; inset:0; width:100%; height:100%;
+    z-index:0; display:block;
+  }
+
+  /* ---- Scroll content layer ---- */
+  .content{ position:relative; z-index:2; }
+
+  .chapter{
+    position:relative;
+    min-height:100vh;
+    padding:var(--pad);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; }
+
+  /* eyebrow / labels */
+  .eyebrow{ font-family:var(--mono); font-size:11px;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--ink);
+    display:flex; gap:.9em; align-items:baseline; }
+  .eyebrow .sub{ color:var(--muted); letter-spacing:.18em; }
+  .micro{ font-family:var(--mono); font-size:10.5px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+  /* type scale */
+  h1,h2{ font-weight:500; letter-spacing:-0.02em; line-height:0.96; }
+  .display{
+    font-size:clamp(42px, 8.2vw, 116px);
+    line-height:0.9; font-weight:500; letter-spacing:-0.03em;
+  }
+  .h-lg{ font-size:clamp(30px,5vw,64px); line-height:1.0; font-weight:500; letter-spacing:-0.025em; }
+  .h-md{ font-size:clamp(26px,4vw,46px); line-height:1.05; font-weight:500; letter-spacing:-0.02em; }
+  .lead{ font-size:clamp(15px,1.4vw,19px); max-width:46ch; color:var(--ink); }
+  .meta{ font-family:var(--mono); font-size:13px; color:var(--muted); line-height:1.9; letter-spacing:.02em; }
+
+  .col-left{ max-width:640px; }
+  .reveal{ opacity:0; transform:translateY(22px); }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:.6em;
+    font-family:var(--mono); font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--ink); text-decoration:none;
+    border:1px solid var(--line); padding:11px 18px; border-radius:1px;
+    transition:background .25s ease,color .25s ease,border-color .25s ease;
+    background:transparent;
+  }
+  .btn:hover{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  body.is-dark .btn:hover{ color:#0B0F1A; background:#EDEFF6; }
+
+  /* ---- fixed chrome ---- */
+  .mark{ position:fixed; top:var(--pad); left:var(--pad); z-index:5;
+    font-family:var(--mono); font-size:12px; letter-spacing:.12em;
+    display:flex; flex-direction:column; gap:6px; mix-blend-mode:difference; color:#fff; }
+  .mark .dot{ width:6px; height:6px; border-radius:50%; background:#fff; }
+  .scrollcue{ position:fixed; left:var(--pad); bottom:var(--pad); z-index:5;
+    font-family:var(--mono); font-size:10px; letter-spacing:.24em;
+    text-transform:uppercase; display:flex; align-items:center; gap:10px;
+    color:var(--muted); transition:opacity .5s ease; }
+  .scrollcue .bar{ width:1px; height:34px; background:var(--line); position:relative; overflow:hidden; }
+  .scrollcue .bar::after{ content:""; position:absolute; left:0; top:-40%; width:100%; height:40%;
+    background:var(--ink); animation:cue 2.2s ease-in-out infinite; }
+  @keyframes cue{ 0%{ top:-40%; } 60%,100%{ top:100%; } }
+
+  .hud{ position:fixed; right:var(--pad); bottom:var(--pad); z-index:6;
+    display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
+  .sound{ font-family:var(--mono); font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--ink); background:transparent; cursor:pointer;
+    border:1px solid var(--line); border-radius:100px; padding:7px 13px;
+    display:inline-flex; align-items:center; gap:9px;
+    transition:color .3s ease,border-color .3s ease; }
+  .sound:hover{ border-color:var(--ink); }
+  .sound .ic{ position:relative; width:9px; height:9px; }
+  .sound .ic::before{ content:""; position:absolute; inset:0; border-radius:50%; border:1px solid currentColor; }
+  .sound.on .ic::after{ content:""; position:absolute; inset:2.5px; border-radius:50%; background:var(--accent);
+    animation:sndbeat 1.6s ease-in-out infinite; }
+  @keyframes sndbeat{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(0.55); opacity:.5; } }
+  .sound.hint{ animation:hinted 2.6s ease-in-out infinite; }
+  @keyframes hinted{ 0%,100%{ box-shadow:0 0 0 0 var(--line); } 50%{ box-shadow:0 0 0 5px transparent; opacity:.6; } }
+  .counter{ font-family:var(--mono); font-size:10.5px; letter-spacing:.2em;
+    color:var(--muted); text-align:right; }
+  .counter b{ font-weight:500; color:var(--ink); }
+
+  /* ---- HERO specifics ---- */
+  #hero .wrap{ display:block; }
+  .hero-note{ position:absolute; top:var(--pad); right:var(--pad);
+    text-align:right; max-width:200px; }
+  .hero-note .arrow{ display:inline-block; margin-top:8px; transform:rotate(0deg); }
+
+  /* ---- DeFi flow ---- */
+  .flow{ display:grid; grid-template-columns:repeat(5,1fr); gap:0;
+    margin:42px 0 30px; max-width:880px; }
+  .flow-step{ position:relative; display:flex; flex-direction:column;
+    align-items:center; text-align:center; padding:0 8px; }
+  .flow-card{ width:100%; aspect-ratio:1/0.86; max-width:120px; border:1px solid var(--line);
+    border-radius:2px; display:flex; align-items:center; justify-content:center;
+    background:rgba(244,244,242,0.55); backdrop-filter:blur(2px); }
+  .flow-card svg{ width:30px; height:30px; stroke:var(--ink); fill:none; stroke-width:1.4; }
+  .flow-label{ font-family:var(--mono); font-size:10.5px; letter-spacing:.06em;
+    margin-top:12px; color:var(--ink); }
+  .flow-step::after{ content:""; position:absolute; top:38%; right:-2px; width:calc(100% - 96px);
+    height:1px; background:var(--line); transform:translateX(50%); }
+  .flow-step:last-child::after{ display:none; }
+  .flow-tick{ width:1px; height:26px; background:var(--line); margin-top:14px; }
+
+  /* ---- AI row ---- */
+  .ai-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; align-items:center;
+    margin:8px 0 40px; max-width:980px; }
+  .ai-cell{ position:relative; text-align:center; padding:0 10px; }
+  .ai-cell .thumb{ height:120px; display:flex; align-items:center; justify-content:center; }
+  .ai-cell .thumb svg{ width:100%; height:120px; }
+  .ai-cell .cap{ font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+    color:var(--muted); margin-top:6px; }
+  .ai-cell::after{ content:""; position:absolute; top:46%; right:0; width:40px; height:1px;
+    background:var(--line); transform:translateX(50%); }
+  .ai-cell:last-child::after{ display:none; }
+  .dash rect, .dash line{ stroke:var(--ink); fill:none; stroke-width:1; }
+  .dash .bar{ fill:var(--ink); stroke:none; opacity:.85; }
+  .dot-fill{ fill:var(--ink); }
+
+  /* ---- TRANSFORMATION quadrant labels ---- */
+  .quad{ position:relative; min-height:96vh; }
+  .quad-grid{ position:absolute; inset:0; pointer-events:none; }
+  .qlabel{ position:absolute; font-family:var(--mono); font-size:12px;
+    letter-spacing:.14em; color:var(--ink); }
+  .q-tl{ top:9%; left:24%; } .q-tr{ top:9%; right:24%; }
+  .q-bl{ bottom:9%; left:24%; } .q-br{ bottom:9%; right:24%; }
+  #transformation .col-left{ position:relative; z-index:3; }
+
+  /* ---- CONTACT ---- */
+  .contact-links{ display:flex; flex-direction:column; gap:2px; margin-top:22px; }
+  .contact-links a{ font-family:var(--mono); font-size:13px; letter-spacing:.04em;
+    color:var(--ink); text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    padding:6px 0; width:max-content; border-bottom:1px solid transparent; transition:border-color .25s; }
+  .contact-links a:hover{ border-color:var(--accent); color:var(--accent); }
+  .contact-links a .ar{ opacity:.5; font-size:11px; }
+
+  /* legibility scrim behind text columns */
+  .scrim{ position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(120% 90% at 12% 50%, rgba(244,244,242,0.82) 0%, rgba(244,244,242,0.0) 55%); }
+  body.is-dark .scrim{ background:radial-gradient(120% 90% at 12% 50%, rgba(11,15,26,0.78) 0%, rgba(11,15,26,0) 55%); }
+  .chapter .wrap{ position:relative; z-index:3; }
+
+  /* ---- Preloader ---- */
+  #loader{ position:fixed; inset:0; z-index:50; background:var(--bg);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+    transition:opacity .8s ease, visibility .8s ease; }
+  #loader .seed{ width:9px; height:9px; border-radius:50%; background:var(--ink);
+    animation:seedpulse 1.6s ease-in-out infinite; }
+  @keyframes seedpulse{ 0%,100%{ transform:scale(1); opacity:1;} 50%{ transform:scale(1.9); opacity:.35;} }
+  #loader .lt{ font-family:var(--mono); font-size:11px; letter-spacing:.26em;
+    text-transform:uppercase; color:var(--muted); }
+  #loader.done{ opacity:0; visibility:hidden; }
+
+  .label-block{ display:flex; flex-direction:column; gap:5px; margin-bottom:38px; }
+
+  @media (max-width:720px){
+    .flow{ grid-template-columns:repeat(2,1fr); gap:22px 12px; }
+    .flow-step::after{ display:none; }
+    .ai-row{ grid-template-columns:repeat(2,1fr); gap:24px 0; }
+    .ai-cell::after{ display:none; }
+    .q-tl,.q-tr,.q-bl,.q-br{ left:auto; right:auto; }
+    .q-tl{ top:4%; left:4%; } .q-tr{ top:4%; right:4%; }
+    .q-bl{ bottom:4%; left:4%; } .q-br{ bottom:4%; right:4%; }
+    .counter{ display:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="webgl"></canvas>
+
+<!-- fixed chrome -->
+<div class="mark"><span>DP</span><span class="dot"></span></div>
+<div class="scrollcue" id="scrollcue"><span class="bar"></span><span>Scroll</span></div>
+<div class="hud">
+  <button class="sound" id="soundToggle" aria-label="Toggle sound"><span class="ic"></span><span class="lab">Sound</span></button>
+  <div class="counter"><b id="c-now">01</b> — <span id="c-name">Hero</span> / 09</div>
+</div>
+
+<main class="content">
+
+  <!-- 1 HERO -->
+  <section class="chapter" id="hero" data-name="Hero">
+    <div class="scrim"></div>
+    <div class="hero-note micro reveal">
+      Mouse movement<br>creates the system
+      <span class="arrow">↗</span>
+    </div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">1. Hero <span class="sub">Creation of system</span></div>
+      </div>
+      <h1 class="display reveal">I map<br>complexity<br>into products<br>people<br>understand.</h1>
+      <p class="lead reveal" style="margin-top:34px;">Senior Frontend &amp; Product Engineer</p>
+      <p class="meta reveal" style="margin-top:18px;">10 years building AI platforms,<br>real-time systems, fintech products<br>and enterprise software.</p>
+    </div>
+  </section>
+
+  <!-- 2 COMPLEXITY MAP -->
+  <section class="chapter" id="map" data-name="Complexity Map">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">2. Complexity Map <span class="sub">System evolving</span></div>
+      </div>
+      <h2 class="h-lg reveal">Complexity<br>Map</h2>
+      <p class="meta reveal" style="margin-top:22px;">Systems grow.<br>Connections form.<br>Understanding emerges.</p>
+    </div>
+  </section>
+
+  <!-- 3 ENTERPRISE -->
+  <section class="chapter" id="enterprise" data-name="Enterprise">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">3. Enterprise Chapter <span class="sub">Stability &amp; scale</span></div>
+      </div>
+      <h2 class="h-md reveal col-left">How do you evolve software used by thousands of professionals without slowing down teams?</h2>
+      <p class="meta reveal" style="margin-top:28px;">5 years<br>Fortune 500<br>Frontend-heavy systems</p>
+      <div class="reveal" style="margin-top:26px;"><a class="btn" href="#enterprise">Read story →</a></div>
+    </div>
+  </section>
+
+  <!-- 4 GAMING -->
+  <section class="chapter" id="gaming" data-name="Gaming">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">4. Gaming Chapter <span class="sub">Real-time &amp; performance</span></div>
+      </div>
+      <h2 class="h-lg reveal">Milliseconds<br>matter.</h2>
+      <p class="meta reveal" style="margin-top:22px;">Thousands of concurrent users.<br>Real-time multiplayer experiences.</p>
+      <div class="reveal" style="margin-top:26px;"><a class="btn" href="#gaming">Read story →</a></div>
+    </div>
+  </section>
+
+  <!-- 5 DEFI -->
+  <section class="chapter" id="defi" data-name="DeFi">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">5. DeFi Chapter <span class="sub">Ownership &amp; systems</span></div>
+      </div>
+      <h2 class="h-md reveal col-left">Building trust in decentralized systems.</h2>
+      <div class="flow reveal" id="flow">
+        <div class="flow-step"><div class="flow-card"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 9h18"/><circle cx="17" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg></div><div class="flow-label">Wallet</div><div class="flow-tick"></div></div>
+        <div class="flow-step"><div class="flow-card"><svg viewBox="0 0 24 24"><path d="M12 3l8 6-8 12-8-12 8-6z"/><path d="M4 9h16"/></svg></div><div class="flow-label">NFT</div><div class="flow-tick"></div></div>
+        <div class="flow-step"><div class="flow-card"><svg viewBox="0 0 24 24"><path d="M8 4v14"/><path d="M5 7l3-3 3 3"/><path d="M16 20V6"/><path d="M19 17l-3 3-3-3"/></svg></div><div class="flow-label">Transactions</div><div class="flow-tick"></div></div>
+        <div class="flow-step"><div class="flow-card"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 15h6"/></svg></div><div class="flow-label">Smart&nbsp;Contracts</div><div class="flow-tick"></div></div>
+        <div class="flow-step"><div class="flow-card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div><div class="flow-label">Production</div><div class="flow-tick"></div></div>
+      </div>
+      <p class="meta reveal">One engineer.<br>End-to-end responsibility.</p>
+    </div>
+  </section>
+
+  <!-- 6 AI -->
+  <section class="chapter" id="ai" data-name="AI">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">6. AI Chapter <span class="sub">Intelligence at scale</span></div>
+      </div>
+      <div class="ai-row reveal" id="aiRow">
+        <div class="ai-cell"><div class="thumb" id="ai-chaos"></div><div class="cap">Chaos</div></div>
+        <div class="ai-cell"><div class="thumb" id="ai-cluster"></div><div class="cap">Clustering</div></div>
+        <div class="ai-cell"><div class="thumb" id="ai-pattern"></div><div class="cap">Patterns</div></div>
+        <div class="ai-cell"><div class="thumb">
+          <svg class="dash" viewBox="0 0 130 120" preserveAspectRatio="xMidYMid meet">
+            <rect x="6" y="10" width="118" height="100" rx="3"/>
+            <line x1="6" y1="30" x2="124" y2="30"/>
+            <circle cx="16" cy="20" r="2" class="dot-fill"/>
+            <rect class="bar" x="16" y="74" width="9" height="22"/>
+            <rect class="bar" x="30" y="62" width="9" height="34"/>
+            <rect class="bar" x="44" y="80" width="9" height="16"/>
+            <line x1="70" y1="44" x2="116" y2="44"/>
+            <line x1="70" y1="56" x2="116" y2="56"/>
+            <line x1="70" y1="68" x2="104" y2="68"/>
+            <line x1="70" y1="80" x2="116" y2="80"/>
+            <line x1="70" y1="92" x2="98" y2="92"/>
+          </svg>
+        </div><div class="cap">Interfaces</div></div>
+      </div>
+      <p class="meta reveal" style="margin-top:6px;">1 billion decisions daily.<br>Interfaces designed for humans.</p>
+    </div>
+  </section>
+
+  <!-- 7 TRANSFORMATION -->
+  <section class="chapter quad" id="transformation" data-name="Transformation">
+    <div class="quad-grid">
+      <span class="qlabel q-tl reveal">Enterprise</span>
+      <span class="qlabel q-tr reveal">Gaming</span>
+      <span class="qlabel q-bl reveal">DeFi</span>
+      <span class="qlabel q-br reveal">AI</span>
+    </div>
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">7. Main Transformation <span class="sub">From chaos to understanding</span></div>
+      </div>
+      <h2 class="h-md reveal col-left" style="margin-bottom:24px;">The challenge was never complexity.</h2>
+      <h2 class="h-md reveal col-left">The challenge was making it understandable.</h2>
+    </div>
+  </section>
+
+  <!-- 8 MANIFEST -->
+  <section class="chapter" id="manifest" data-name="Manifest">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">8. Manifest <span class="sub">The purpose</span></div>
+      </div>
+      <h2 class="h-md reveal col-left" style="margin-bottom:22px;">Software grows.<br>Teams grow.<br>Complexity grows.</h2>
+      <h2 class="h-md reveal col-left">My work is to ensure people can still understand it.</h2>
+    </div>
+  </section>
+
+  <!-- 9 CONTACT -->
+  <section class="chapter" id="contact" data-name="Contact">
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="label-block">
+        <div class="eyebrow reveal">9. Contact <span class="sub">Let's connect</span></div>
+      </div>
+      <h2 class="h-lg reveal">Dominik<br>Pawlikowski</h2>
+      <p class="lead reveal" style="margin-top:14px;">Senior Frontend &amp; Product Engineer</p>
+      <div class="contact-links reveal">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub <span class="ar">↗</span></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn <span class="ar">↗</span></a>
+        <a href="mailto:hello@example.com">Email <span class="ar">↗</span></a>
+      </div>
+      <p class="meta reveal" style="margin-top:30px;">Based in Poland<br>Available for new opportunities</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- preloader -->
+<div id="loader">
+  <div class="seed"></div>
+  <div class="lt">Mapping complexity…</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<script>
+/* =========================================================================
+   Dominik Pawlikowski — narrative WebGL portfolio
+   One persistent particle field, morphed by global scroll progress.
+   States: seed → hero → map → enterprise → gaming → defi → ai →
+           transformation (4 clusters) → manifest → contact (back to seed)
+   ========================================================================= */
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- tiny seeded RNG so layouts are stable across reloads ---------- */
+  var _s = 1337;
+  function rnd(){ _s = (_s*1664525 + 1013904223) % 4294967296; return _s/4294967296; }
+  function rrange(a,b){ return a + (b-a)*rnd(); }
+  function gauss(){ // approx normal
+    return (rnd()+rnd()+rnd()+rnd()-2)/2;
+  }
+
+  /* ---------- three.js setup ---------- */
+  var canvas = document.getElementById("webgl");
+  var renderer = new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(48, window.innerWidth/window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 6.2);
+  camera.lookAt(0,0,0);
+
+  var N = 640;                 // node count
+  var STATES = 10;             // keyframe layouts
+  var stops = [0.00,0.06,0.18,0.30,0.42,0.55,0.68,0.80,0.90,1.00];
+
+  // per-state global parameters
+  var P = {
+    nodeAlpha: [0.85, 0.85, 0.95, 0.72, 1.00, 0.45, 0.95, 1.00, 0.30, 0.85],
+    lineOp:    [0.00, 0.05, 0.50, 0.32, 0.85, 0.10, 0.42, 0.62, 0.04, 0.00],
+    pulse:     [0.00, 0.00, 0.12, 0.08, 1.00, 0.20, 0.30, 0.18, 0.00, 0.00],
+    dark:      [0.00, 0.00, 0.00, 0.00, 1.00, 0.10, 0.00, 0.00, 0.00, 0.00],
+    spread:    [1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0]
+  };
+
+  // assign each node a fixed cluster (0..3) for the transformation state
+  var nodeCluster = new Int8Array(N);
+  for (var i=0;i<N;i++) nodeCluster[i] = i % 4;
+
+  // per-node idle phase + parallax depth
+  var idlePhase = new Float32Array(N);
+  var depthZ    = new Float32Array(N);
+  for (i=0;i<N;i++){ idlePhase[i] = rnd()*6.2831; depthZ[i] = rrange(-0.6,0.6); }
+
+  // ---- build keyframe layouts: layouts[s] = Float32Array(N*3) ----
+  var layouts = [];
+  for (var s=0;s<STATES;s++) layouts.push(new Float32Array(N*3));
+
+  // quadrant centers for transformation
+  var quadC = [ [-1.85, 0.95], [1.85, 0.95], [-1.85,-0.95], [1.85,-0.95] ];
+
+  for (i=0;i<N;i++){
+    var i3 = i*3;
+    var ang = rnd()*6.2831, rad;
+
+    // s0 SEED — tiny dot, slight scatter
+    layouts[0][i3]   = gauss()*0.05;
+    layouts[0][i3+1] = gauss()*0.05;
+    layouts[0][i3+2] = depthZ[i]*0.2;
+
+    // s1 HERO — small cluster offset to the right
+    rad = Math.abs(gauss())*0.55;
+    layouts[1][i3]   = 1.55 + Math.cos(ang)*rad;
+    layouts[1][i3+1] = -0.15 + Math.sin(ang)*rad;
+    layouts[1][i3+2] = depthZ[i]*0.4;
+
+    // s2 COMPLEXITY MAP — wide organic field, leaning right
+    layouts[2][i3]   = rrange(-0.6, 3.0) + gauss()*0.25;
+    layouts[2][i3+1] = rrange(-1.8, 1.9);
+    layouts[2][i3+2] = depthZ[i]*0.7;
+
+    // s3 ENTERPRISE — sparser lattice, upper-right
+    rad = Math.abs(gauss())*1.2;
+    layouts[3][i3]   = 1.5 + Math.cos(ang)*rad*1.1;
+    layouts[3][i3+1] = 0.45 + Math.sin(ang)*rad*0.8;
+    layouts[3][i3+2] = depthZ[i]*0.6;
+
+    // s4 GAMING — dense energetic core, center-right
+    rad = Math.abs(gauss())*1.0;
+    layouts[4][i3]   = 1.05 + Math.cos(ang)*rad;
+    layouts[4][i3+1] = Math.sin(ang)*rad*0.85;
+    layouts[4][i3+2] = depthZ[i]*1.4;
+
+    // s5 DEFI — recede into faint horizontal band (DOM flow is the star)
+    layouts[5][i3]   = rrange(-2.6, 2.6);
+    layouts[5][i3+1] = 0.9 + gauss()*0.35;
+    layouts[5][i3+2] = depthZ[i]*0.5 - 0.5;
+
+    // s6 AI — full chaos cloud (disc)
+    rad = Math.sqrt(rnd())*1.9;
+    var a6 = rnd()*6.2831;
+    layouts[6][i3]   = 0.6 + Math.cos(a6)*rad;
+    layouts[6][i3+1] = Math.sin(a6)*rad*0.95;
+    layouts[6][i3+2] = depthZ[i]*0.9;
+
+    // s7 TRANSFORMATION — 4 tight clusters in quadrants
+    var c = quadC[nodeCluster[i]];
+    rad = Math.abs(gauss())*0.52;
+    var a7 = rnd()*6.2831;
+    layouts[7][i3]   = c[0] + Math.cos(a7)*rad;
+    layouts[7][i3+1] = c[1] + Math.sin(a7)*rad*0.9;
+    layouts[7][i3+2] = depthZ[i]*0.5;
+
+    // s8 MANIFEST — thin, drifting, mostly faded
+    layouts[8][i3]   = rrange(-2.8, 2.8);
+    layouts[8][i3+1] = rrange(-1.6, 1.6);
+    layouts[8][i3+2] = depthZ[i]*0.9;
+
+    // s9 CONTACT — collapse back to a single dot (right-ish, by wireframe)
+    layouts[9][i3]   = 1.9 + gauss()*0.05;
+    layouts[9][i3+1] = gauss()*0.05;
+    layouts[9][i3+2] = depthZ[i]*0.2;
+  }
+
+  // ---- edges: connect nearest neighbours in the chaos layout (s6) ----
+  var edges = [];
+  (function buildEdges(){
+    var L = layouts[6];
+    var K = 2;
+    for (var a=0;a<N;a++){
+      // find K nearest (small sample for perf)
+      var best = [];
+      for (var b=0;b<N;b++){
+        if (b===a) continue;
+        var dx=L[a*3]-L[b*3], dy=L[a*3+1]-L[b*3+1], dz=L[a*3+2]-L[b*3+2];
+        var d=dx*dx+dy*dy+dz*dz;
+        if (best.length<K){ best.push([d,b]); best.sort(function(p,q){return p[0]-q[0];}); }
+        else if (d<best[K-1][0]){ best[K-1]=[d,b]; best.sort(function(p,q){return p[0]-q[0];}); }
+      }
+      for (var k=0;k<best.length;k++){
+        var j=best[k][1];
+        if (j>a) edges.push(a,j); else edges.push(j,a);
+      }
+    }
+    // dedupe
+    var seen={}, out=[];
+    for (var e=0;e<edges.length;e+=2){
+      var key=edges[e]+"_"+edges[e+1];
+      if(!seen[key]){ seen[key]=1; out.push(edges[e],edges[e+1]); }
+    }
+    edges = out;
+  })();
+  var E = edges.length/2;
+
+  // ---- geometries / attributes ----
+  var curPos = new Float32Array(N*3);           // computed each frame
+  var pointsGeo = new THREE.BufferGeometry();
+  var posAttr = new THREE.BufferAttribute(curPos, 3);
+  posAttr.setUsage(THREE.DynamicDrawUsage);
+  pointsGeo.setAttribute("position", posAttr);
+
+  var sizes = new Float32Array(N);
+  var accents = new Float32Array(N);
+  for (i=0;i<N;i++){
+    var isAcc = (i%14===0);
+    accents[i] = isAcc ? 1 : 0;
+    sizes[i] = isAcc ? rrange(3.4,5.2) : ((i%23===0) ? rrange(4.0,6.0) : rrange(1.6,3.4));
+  }
+  pointsGeo.setAttribute("aSize", new THREE.BufferAttribute(sizes,1));
+  pointsGeo.setAttribute("aAccent", new THREE.BufferAttribute(accents,1));
+
+  var pointMat = new THREE.ShaderMaterial({
+    uniforms:{
+      uColor:{ value:new THREE.Color(0x121212) },
+      uAccent:{ value:new THREE.Color(0x2f6bff) },
+      uAlpha:{ value:0.9 },
+      uPR:{ value:renderer.getPixelRatio() }
+    },
+    transparent:true, depthWrite:false, depthTest:false,
+    vertexShader:[
+      "attribute float aSize;",
+      "attribute float aAccent;",
+      "varying float vAccent;",
+      "uniform float uPR;",
+      "void main(){",
+      "  vAccent = aAccent;",
+      "  vec4 mv = modelViewMatrix * vec4(position,1.0);",
+      "  gl_Position = projectionMatrix * mv;",
+      "  gl_PointSize = aSize * uPR * (260.0 / -mv.z);",
+      "}"
+    ].join("\n"),
+    fragmentShader:[
+      "uniform vec3 uColor; uniform vec3 uAccent; uniform float uAlpha;",
+      "varying float vAccent;",
+      "void main(){",
+      "  vec2 c = gl_PointCoord - vec2(0.5);",
+      "  float d = length(c);",
+      "  float a = smoothstep(0.5,0.40,d);",
+      "  if(a<=0.001) discard;",
+      "  vec3 col = mix(uColor, uAccent, vAccent);",
+      "  gl_FragColor = vec4(col, a*uAlpha);",
+      "}"
+    ].join("\n")
+  });
+  var points = new THREE.Points(pointsGeo, pointMat);
+  scene.add(points);
+
+  // lines
+  var linePos = new Float32Array(E*2*3);
+  var phase = new Float32Array(E*2);
+  for (var e2=0;e2<E;e2++){ var ph=rnd(); phase[e2*2]=ph; phase[e2*2+1]=ph; }
+  var lineGeo = new THREE.BufferGeometry();
+  var lineAttr = new THREE.BufferAttribute(linePos,3);
+  lineAttr.setUsage(THREE.DynamicDrawUsage);
+  lineGeo.setAttribute("position", lineAttr);
+  lineGeo.setAttribute("aPhase", new THREE.BufferAttribute(phase,1));
+
+  var lineMat = new THREE.ShaderMaterial({
+    uniforms:{
+      uColor:{ value:new THREE.Color(0x222222) },
+      uOpacity:{ value:0.0 },
+      uPulse:{ value:0.0 },
+      uTime:{ value:0.0 }
+    },
+    transparent:true, depthWrite:false, depthTest:false,
+    blending:THREE.NormalBlending,
+    vertexShader:[
+      "attribute float aPhase; varying float vPhase;",
+      "void main(){ vPhase=aPhase; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }"
+    ].join("\n"),
+    fragmentShader:[
+      "uniform vec3 uColor; uniform float uOpacity; uniform float uPulse; uniform float uTime;",
+      "varying float vPhase;",
+      "void main(){",
+      "  float p = 0.5+0.5*sin(uTime*2.2 + vPhase*6.2831);",
+      "  float a = uOpacity * mix(0.35, 1.0, p*uPulse + (1.0-uPulse)*0.45);",
+      "  gl_FragColor = vec4(uColor, a);",
+      "}"
+    ].join("\n")
+  });
+  var lines = new THREE.LineSegments(lineGeo, lineMat);
+  scene.add(lines);
+
+  /* ---------- progress / interpolation ---------- */
+  var targetProgress = 0, curProgress = 0;
+  var mouse = {x:0,y:0,tx:0,ty:0};
+  var creation = 0;             // hero "creation" pulse
+  var isDarkClass = false;
+  var clock = (typeof performance!=="undefined") ? performance : Date;
+
+  function seg(p){
+    var n = stops.length;
+    if (p<=stops[0]) return [0,0,0];
+    if (p>=stops[n-1]) return [n-1,n-1,1];
+    for (var k=0;k<n-1;k++){
+      if (p>=stops[k] && p<=stops[k+1]){
+        var t=(p-stops[k])/(stops[k+1]-stops[k]);
+        return [k,k+1,t];
+      }
+    }
+    return [n-1,n-1,1];
+  }
+  function smooth(t){ return t*t*(3-2*t); } // smoothstep ease
+
+  var cLight = new THREE.Color(0xF4F4F2);
+  var cDark  = new THREE.Color(0x0B0F1A);
+  var nodeLight = new THREE.Color(0x121212);
+  var nodeDark  = new THREE.Color(0xE7ECF7);
+  var lineLight = new THREE.Color(0x2a2a2a);
+  var lineDark  = new THREE.Color(0x6f9bff);
+  var tmpBg = new THREE.Color();
+  var tmpNode = new THREE.Color();
+  var tmpLine = new THREE.Color();
+
+  function lerp(a,b,t){ return a+(b-a)*t; }
+
+  function frame(){
+    requestAnimationFrame(frame);
+
+    // smooth progress + mouse
+    curProgress += (targetProgress - curProgress) * (reduceMotion?1:0.07);
+    mouse.x += (mouse.tx - mouse.x)*0.06;
+    mouse.y += (mouse.ty - mouse.y)*0.06;
+    creation *= 0.94;
+
+    var sg = seg(curProgress);
+    var a=sg[0], b=sg[1], t=smooth(sg[2]);
+
+    var nodeAlpha = lerp(P.nodeAlpha[a], P.nodeAlpha[b], t) + creation*0.15;
+    var lineOp    = lerp(P.lineOp[a],    P.lineOp[b],    t);
+    var pulse     = lerp(P.pulse[a],     P.pulse[b],     t);
+    var dark      = lerp(P.dark[a],      P.dark[b],      t);
+
+    var time = (clock.now? clock.now():Date.now())*0.001;
+
+    // colors
+    tmpBg.copy(cLight).lerp(cDark, dark);
+    tmpNode.copy(nodeLight).lerp(nodeDark, dark);
+    tmpLine.copy(lineLight).lerp(lineDark, dark);
+    renderer.setClearColor(tmpBg, 1);
+    pointMat.uniforms.uColor.value.copy(tmpNode);
+    pointMat.uniforms.uAlpha.value = nodeAlpha;
+    lineMat.uniforms.uColor.value.copy(tmpLine);
+    lineMat.uniforms.uOpacity.value = lineOp;
+    lineMat.uniforms.uPulse.value = pulse;
+    lineMat.uniforms.uTime.value = time;
+
+    // blending: additive glow only when clearly dark
+    var wantAdd = dark>0.5;
+    if (wantAdd && lineMat.blending!==THREE.AdditiveBlending){ lineMat.blending=THREE.AdditiveBlending; lineMat.needsUpdate=true; }
+    if (!wantAdd && lineMat.blending!==THREE.NormalBlending){ lineMat.blending=THREE.NormalBlending; lineMat.needsUpdate=true; }
+
+    // dark body class for DOM text inversion
+    var wantDarkClass = dark>0.55;
+    if (wantDarkClass!==isDarkClass){ isDarkClass=wantDarkClass; document.body.classList.toggle("is-dark", isDarkClass); }
+
+    // compute node positions (lerp + idle + parallax)
+    var LA=layouts[a], LB=layouts[b];
+    var idleAmp = reduceMotion?0:0.045;
+    var px = mouse.x*0.32, py = mouse.y*0.32;
+    for (var i=0;i<N;i++){
+      var i3=i*3;
+      var x = lerp(LA[i3],   LB[i3],   t);
+      var y = lerp(LA[i3+1], LB[i3+1], t);
+      var z = lerp(LA[i3+2], LB[i3+2], t);
+      var ph = idlePhase[i];
+      x += Math.sin(time*0.6+ph)*idleAmp;
+      y += Math.cos(time*0.5+ph*1.3)*idleAmp;
+      // parallax by depth
+      x += px*(0.5+depthZ[i]);
+      y += py*(0.5+depthZ[i]);
+      curPos[i3]=x; curPos[i3+1]=y; curPos[i3+2]=z;
+    }
+    posAttr.needsUpdate = true;
+
+    // build line buffer from current positions (skip when invisible for perf)
+    if (lineOp>0.005){
+      for (var ed=0;ed<E;ed++){
+        var iA=edges[ed*2]*3, iB=edges[ed*2+1]*3, o=ed*6;
+        linePos[o]  =curPos[iA];   linePos[o+1]=curPos[iA+1]; linePos[o+2]=curPos[iA+2];
+        linePos[o+3]=curPos[iB];   linePos[o+4]=curPos[iB+1]; linePos[o+5]=curPos[iB+2];
+      }
+      lineAttr.needsUpdate = true;
+      lines.visible = true;
+    } else {
+      lines.visible = false;
+    }
+
+    AUDIO.maybeZap();
+    renderer.render(scene, camera);
+  }
+
+  /* ---------- events ---------- */
+  function onResize(){
+    var w=window.innerWidth, h=window.innerHeight;
+    renderer.setSize(w,h);
+    camera.aspect=w/h; camera.updateProjectionMatrix();
+    pointMat.uniforms.uPR.value = renderer.getPixelRatio();
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  window.addEventListener("resize", onResize);
+
+  window.addEventListener("mousemove", function(ev){
+    mouse.tx = (ev.clientX/window.innerWidth - 0.5)*2;
+    mouse.ty = -(ev.clientY/window.innerHeight - 0.5)*2;
+    if (curProgress < 0.10) creation = 1; // "creation" only near hero
+    if (curProgress < 0.12) AUDIO.plock();
+  });
+
+  /* ---------- scroll wiring (GSAP ScrollTrigger) ---------- */
+  function initScroll(){
+    gsap.registerPlugin(ScrollTrigger);
+
+    // global progress driver
+    ScrollTrigger.create({
+      trigger:".content", start:"top top", end:"bottom bottom",
+      scrub:true,
+      onUpdate:function(self){ targetProgress = self.progress; }
+    });
+
+    // chapter text reveals
+    gsap.utils.toArray(".chapter").forEach(function(ch){
+      var items = ch.querySelectorAll(".reveal");
+      gsap.to(items, {
+        opacity:1, y:0, duration:0.9, ease:"power3.out", stagger:0.06,
+        scrollTrigger:{ trigger:ch, start:"top 72%" }
+      });
+    });
+
+    // counter + scrollcue
+    var sections = gsap.utils.toArray(".chapter");
+    var cNow=document.getElementById("c-now"), cName=document.getElementById("c-name");
+    sections.forEach(function(ch, idx){
+      ScrollTrigger.create({
+        trigger:ch, start:"top 50%", end:"bottom 50%",
+        onToggle:function(self){
+          if(self.isActive){
+            cNow.textContent = String(idx+1).padStart(2,"0");
+            cName.textContent = ch.getAttribute("data-name")||"";
+          }
+        }
+      });
+    });
+    ScrollTrigger.create({
+      trigger:"#hero", start:"top top", end:"bottom top",
+      onUpdate:function(self){ document.getElementById("scrollcue").style.opacity = (1-self.progress).toFixed(2); }
+    });
+  }
+
+  /* ---------- AI mini-illustrations (SVG) ---------- */
+  function svgDots(target, points, w, h){
+    var ns="http://www.w3.org/2000/svg";
+    var svg=document.createElementNS(ns,"svg");
+    svg.setAttribute("viewBox","0 0 "+w+" "+h);
+    svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+    svg.style.width="100%"; svg.style.height="120px";
+    points.forEach(function(p){
+      var c=document.createElementNS(ns,"circle");
+      c.setAttribute("cx",p[0].toFixed(1)); c.setAttribute("cy",p[1].toFixed(1));
+      c.setAttribute("r",(p[2]||1.3).toFixed(1));
+      c.setAttribute("class","dot-fill");
+      svg.appendChild(c);
+    });
+    target.appendChild(svg);
+  }
+  (function buildAI(){
+    var W=130,H=120;
+    // chaos
+    var chaos=[]; for(var i=0;i<150;i++){ var a=rnd()*6.2831, r=Math.sqrt(rnd())*52; chaos.push([65+Math.cos(a)*r,60+Math.sin(a)*r,1.1+rnd()*0.6]); }
+    svgDots(document.getElementById("ai-chaos"), chaos, W,H);
+    // clustering
+    var clus=[]; var centers=[[42,46],[88,44],[60,84]];
+    centers.forEach(function(c){ for(var i=0;i<42;i++){ var a=rnd()*6.2831,r=Math.abs(gauss())*16; clus.push([c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r,1.1+rnd()*0.5]); } });
+    svgDots(document.getElementById("ai-cluster"), clus, W,H);
+    // patterns (clusters with rings)
+    var pat=[]; var pc=[[44,42],[86,40],[50,86],[92,82]];
+    pc.forEach(function(c){ for(var i=0;i<26;i++){ var a=rnd()*6.2831,r=Math.abs(gauss())*11; pat.push([c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r,1.0+rnd()*0.4]); } });
+    svgDots(document.getElementById("ai-pattern"), pat, W,H);
+    // add faint rings to pattern svg
+    var svg=document.getElementById("ai-pattern").querySelector("svg");
+    var ns="http://www.w3.org/2000/svg";
+    pc.forEach(function(c){ var ring=document.createElementNS(ns,"circle");
+      ring.setAttribute("cx",c[0]); ring.setAttribute("cy",c[1]); ring.setAttribute("r",16);
+      ring.setAttribute("fill","none"); ring.setAttribute("stroke","currentColor");
+      ring.setAttribute("stroke-width","1"); ring.setAttribute("opacity","0.35"); svg.appendChild(ring); });
+  })();
+
+  /* ---------- AUDIO ENGINE (Tone.js) ----------
+     Three layers driven by the same scrollProgress state machine:
+       1) ambient bed (emotion per chapter)
+       2) micro-interactions (plock / ui tick / zap)
+       3) system events (AI emergence harmonization, transformation collapse)
+  */
+  var AUDIO = (function(){
+    var ready=false, enabled=false, intervalId=null;
+    var limiter, masterGain, duckGain;
+    var ambFilter, ambGain, drones=[], baseDet=[-7,4,-3,6];
+    var noise, noiseFilter, noiseGain;
+    var aiOsc=[], aiGain, aiLock=[];
+    var plockSynth, plockGain, tickSynth, tickGain;
+    var zapSynth, zapPan, zapGain;
+    var sub, cleanChord, chordGain;
+    var prevProg=0, lastPlock=0, lastZap=0, transformFired=false;
+
+    // per-state ambient params (aligned to `stops`)
+    var AMB = {
+      vol:   [0.015,0.05,0.10,0.045,0.12,0.07,0.13,0.10,0.025,0.06],
+      cut:   [220,  360, 1500,320,  2600,820, 2200,1300,260,  640 ],
+      noise: [0.005,0.012,0.03,0.007,0.05,0.018,0.085,0.02,0.004,0.012]
+    };
+
+    function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+    function build(){
+      limiter = new Tone.Limiter(-4).toDestination();
+      masterGain = new Tone.Gain(0).connect(limiter);   // mute control
+      duckGain   = new Tone.Gain(1).connect(masterGain); // transformation duck
+
+      // 1 — ambient drone bed (D minor-ish)
+      ambFilter = new Tone.Filter(300,"lowpass").connect(duckGain);
+      ambGain   = new Tone.Gain(0).connect(ambFilter);
+      var freqs = [73.42,110.0,146.83,174.61]; // D2 A2 D3 F3
+      freqs.forEach(function(f,idx){
+        var o = new Tone.Oscillator(f, idx%2?"sine":"triangle");
+        o.detune.value = baseDet[idx]; o.volume.value = -7;
+        o.connect(ambGain); o.start(); drones.push(o);
+      });
+
+      // noise texture (chaos / growth density)
+      noiseFilter = new Tone.Filter(900,"bandpass"); noiseFilter.Q.value = 1.1;
+      noiseGain   = new Tone.Gain(0).connect(duckGain);
+      noiseFilter.connect(noiseGain);
+      noise = new Tone.Noise("brown"); noise.connect(noiseFilter); noise.start();
+
+      // 3a — AI emergence chord (locks to harmony as section progresses)
+      aiGain = new Tone.Gain(0).connect(duckGain);
+      [220.0,277.18,329.63].forEach(function(f){ // A major triad
+        var o = new Tone.Oscillator(f,"sine"); o.volume.value = -9;
+        var lt = (Math.random()*2-1)*36; aiLock.push(lt); o.detune.value = lt;
+        o.connect(aiGain); o.start(); aiOsc.push(o);
+      });
+
+      // 2 — micro interactions
+      plockGain  = new Tone.Gain(0.5).connect(duckGain);
+      plockSynth = new Tone.PluckSynth({ attackNoise:1.2, dampening:2600, resonance:0.82 }).connect(plockGain);
+
+      tickGain = new Tone.Gain(0.16).connect(duckGain);
+      var tickHP = new Tone.Filter(1100,"highpass").connect(tickGain);
+      tickSynth = new Tone.Synth({ oscillator:{type:"triangle"},
+        envelope:{attack:0.001,decay:0.03,sustain:0,release:0.02} }).connect(tickHP);
+
+      // gaming zaps (spatial)
+      zapGain = new Tone.Gain(0.11).connect(duckGain);
+      zapPan  = new Tone.AutoPanner({ frequency:4, depth:0.85 }).connect(zapGain); zapPan.start();
+      var zapBP = new Tone.Filter(2200,"bandpass").connect(zapPan);
+      zapSynth = new Tone.Synth({ oscillator:{type:"sawtooth"},
+        envelope:{attack:0.001,decay:0.05,sustain:0,release:0.03} }).connect(zapBP);
+
+      // 3b — transformation collapse: sub drop + clean chord (route post-duck so they cut through)
+      var subGain = new Tone.Gain(0.85).connect(masterGain);
+      sub = new Tone.MembraneSynth({ pitchDecay:0.22, octaves:5,
+        envelope:{attack:0.005,decay:0.6,sustain:0,release:1.4} }).connect(subGain);
+
+      chordGain  = new Tone.Gain(0).connect(masterGain);
+      cleanChord = new Tone.PolySynth(Tone.Synth).connect(chordGain);
+      cleanChord.set({ oscillator:{type:"sine"}, envelope:{attack:1.4,decay:0.4,sustain:0.5,release:4} });
+
+      ready = true;
+    }
+
+    function tick(){
+      if(!ready) return;
+      var sg = seg(curProgress), a=sg[0], b=sg[1], t=smooth(sg[2]);
+      var vol = lerp(AMB.vol[a],   AMB.vol[b],   t);
+      var cut = lerp(AMB.cut[a],   AMB.cut[b],   t);
+      var nz  = lerp(AMB.noise[a], AMB.noise[b], t);
+      var velo = clamp(Math.abs(curProgress-prevProg)*60,0,1); prevProg = curProgress;
+      var det = velo*22; // fast scroll → pitch instability
+
+      ambGain.gain.rampTo(enabled?vol:0, 0.12);
+      ambFilter.frequency.rampTo(cut, 0.15);
+      noiseGain.gain.rampTo(enabled?nz:0, 0.15);
+      for(var i=0;i<drones.length;i++) drones[i].detune.rampTo(baseDet[i]+det, 0.1);
+
+      // AI emergence — harmonic locking across [0.62 .. 0.80]
+      var aiP  = clamp((curProgress-0.62)/(0.80-0.62),0,1);
+      var aiOn = (curProgress>0.58 && curProgress<0.83) ? 1 : 0;
+      aiGain.gain.rampTo(enabled?aiP*aiOn*0.10:0, 0.2);
+      for(var k=0;k<aiOsc.length;k++) aiOsc[k].detune.rampTo(aiLock[k]*(1-aiP), 0.2);
+
+      // transformation collapse event
+      if(!transformFired && curProgress>=0.788){ fireTransform(); transformFired=true; }
+      if(transformFired && curProgress<0.74){ transformFired=false; }
+    }
+
+    function fireTransform(){
+      if(!ready||!enabled) return;
+      var n = Tone.now();
+      duckGain.gain.cancelScheduledValues(n);
+      duckGain.gain.rampTo(0.0, 0.3);                 // everything stops
+      sub.triggerAttackRelease("C1","2n", n+0.34);    // deep sub drop
+      setTimeout(function(){                            // ~1.2s silence, then clean chord
+        if(!enabled) return;
+        cleanChord.triggerAttackRelease(["C3","G3","E4","B4"], "2n");
+        chordGain.gain.rampTo(0.10, 1.4);
+        duckGain.gain.rampTo(1.0, 1.6);
+        setTimeout(function(){ chordGain.gain.rampTo(0.0, 3.5); }, 3000);
+      }, 1500);
+    }
+
+    function plock(){
+      if(!ready||!enabled) return;
+      var now = performance.now();
+      if(now-lastPlock < 140) return; lastPlock = now;
+      var notes = ["D4","F4","G4","A4","C5","D5"];
+      plockSynth.triggerAttack(notes[(Math.random()*notes.length)|0]);
+    }
+    function maybeZap(){
+      if(!ready||!enabled) return;
+      if(curProgress<0.36 || curProgress>0.50) return;
+      var now = performance.now();
+      if(now-lastZap < 500+Math.random()*700) return; lastZap = now;
+      var ns = ["E6","A6","B6","D7","G6"];
+      zapPan.frequency.rampTo(2+Math.random()*6, 0.05);
+      zapSynth.triggerAttackRelease(ns[(Math.random()*ns.length)|0], "64n");
+    }
+    function uiTick(hi){
+      if(!ready||!enabled) return;
+      tickSynth.triggerAttackRelease(hi?"C7":"G5", "64n");
+    }
+
+    function setEnabled(on){
+      enabled = on;
+      if(ready) masterGain.gain.rampTo(on?1:0, on?0.4:0.25);
+    }
+    function enable(){
+      try { Tone.start(); } catch(e){}
+      if(!ready){ build(); if(!intervalId) intervalId = setInterval(tick, 90); }
+      setEnabled(true);
+    }
+    function disable(){ setEnabled(false); }
+
+    return { enable:enable, disable:disable, plock:plock, maybeZap:maybeZap,
+             uiTick:uiTick, isEnabled:function(){return enabled;} };
+  })();
+
+  function initAudioUI(){
+    var btn = document.getElementById("soundToggle");
+    if(!btn) return;
+    if(typeof Tone === "undefined"){ btn.style.display="none"; return; }
+    btn.classList.add("hint");
+    btn.addEventListener("click", function(){
+      if(AUDIO.isEnabled()){ AUDIO.disable(); btn.classList.remove("on"); }
+      else { AUDIO.enable(); btn.classList.add("on"); btn.classList.remove("hint"); }
+    });
+    document.querySelectorAll(".btn, .contact-links a, #soundToggle").forEach(function(el){
+      el.addEventListener("mouseenter", function(){ AUDIO.uiTick(true); });
+    });
+    document.querySelectorAll("a.btn, .contact-links a").forEach(function(el){
+      el.addEventListener("click", function(){ AUDIO.uiTick(false); });
+    });
+  }
+
+  /* ---------- boot ---------- */
+  frame();
+  if (window.gsap && window.ScrollTrigger){ initScroll(); }
+  else {
+    // fallback: native scroll → progress
+    window.addEventListener("scroll", function(){
+      var max=document.body.scrollHeight-window.innerHeight;
+      targetProgress = max>0 ? window.scrollY/max : 0;
+    });
+    document.querySelectorAll(".reveal").forEach(function(el){ el.style.opacity=1; el.style.transform="none"; });
+  }
+  initAudioUI();
+
+  // hide loader after first paint settles
+  setTimeout(function(){
+    var l=document.getElementById("loader");
+    if(l) l.classList.add("done");
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }, reduceMotion?300:1500);
+
+})();
+</script>
+</body>
+</html>

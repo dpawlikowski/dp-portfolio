@@ -1,0 +1,81 @@
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 42px 0 30px;
+  max-width: 760px;
+}
+
+.flowStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.flowStep::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  right: -2px;
+  width: calc(100% - 96px);
+  height: 1px;
+  background: var(--line);
+  transform: translateX(50%);
+}
+
+.flowStep:last-child::after { display: none; }
+
+.flowCard {
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+  max-width: 110px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 244, 242, 0.55);
+  backdrop-filter: blur(2px);
+  color: var(--ink);
+}
+
+.flowLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  margin-top: 12px;
+  color: var(--ink);
+}
+
+:global(body.is-dark) .flowCard {
+  border-color: var(--dark-line);
+  background: rgba(11, 15, 26, 0.45);
+  color: var(--dark-ink);
+}
+
+:global(body.is-dark) .flowLabel {
+  color: var(--dark-ink);
+}
+
+:global(body.is-dark) .flowStep::after {
+  background: var(--dark-line);
+}
+
+@media (max-width: 720px) {
+  .flow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 12px;
+  }
+  .flowStep::after { display: none; }
+
+  .flowLabel {
+    text-shadow: 0 0 6px rgba(244, 244, 242, 0.9), 0 0 12px rgba(244, 244, 242, 0.7);
+  }
+
+  :global(body.is-dark) .flowLabel {
+    text-shadow: 0 0 6px rgba(11, 15, 26, 0.9), 0 0 12px rgba(11, 15, 26, 0.7);
+  }
+}

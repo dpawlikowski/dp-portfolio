@@ -1,0 +1,228 @@
+@import "../styles/tokens.css";
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis takes over */
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: color 0.6s ease, background 0.6s ease;
+}
+
+body.is-dark {
+  color: var(--dark-ink);
+  background: var(--dark-bg);
+  --muted: var(--dark-muted);
+  --line: var(--dark-line);
+}
+
+/* Every link's color is set deliberately by its own component (.crumb,
+   .logo, .btn, .card...). Without this, Chrome's UA stylesheet default for
+   :visited (a class+pseudo selector) outranks a plain single-class rule by
+   specificity, so any link a user has already opened once silently reverts
+   to browser-default purple/blue — breaking the one-accent-color rule. */
+a,
+a:visited {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/* skip-to-content */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--pad);
+  z-index: 100;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: var(--pad);
+}
+
+/* focus-visible global reset */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  transition: outline-offset 0.15s var(--ease-snap);
+}
+
+/* ─── Reveal animations ────────────────────────────────────────────────────
+   Three distinct entry signatures. All share the same .visible end-state so
+   the IntersectionObserver only needs to add one class regardless of variant.
+
+   Default (.reveal)    — heading-weight slide: big translateY, medium blur.
+   .reveal-scale        — card/icon entry: scale + subtle lift, no blur.
+   .reveal-blur         — text/label entry: minimal travel, heavy blur-clear.
+
+   ease-expo = cubic-bezier(0.16,1,0.3,1): explosive ignition, very long tail
+   — the element arrives fast but the subtle overshoot/settle reads as weight.
+   opacity intentionally shorter than transform so the shape arrives before
+   the element fully solidifies — creates a "materialising" feel.
+   ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(3px);
+  will-change: transform, opacity;
+  transition:
+    opacity   0.9s  var(--ease-expo),
+    transform 1.45s var(--ease-expo),
+    filter    1.6s  var(--ease-expo);
+}
+
+/* Cards, icon-steps, buttons — scale in from slightly shrunken */
+.reveal.reveal-scale {
+  transform: scale(0.93) translateY(18px);
+  filter: blur(0);
+  transition:
+    opacity   0.85s var(--ease-expo),
+    transform 1.4s  var(--ease-expo);
+}
+
+/* Eyebrows, captions, meta text — barely move, heavy blur clears */
+.reveal.reveal-blur {
+  transform: translateY(12px);
+  filter: blur(10px);
+  transition:
+    opacity   1.0s  var(--ease-expo),
+    transform 1.2s  var(--ease-expo),
+    filter    1.55s var(--ease-expo);
+}
+
+/* Lateral entries — e.g. stat rows, left-edge content */
+.reveal.reveal-left {
+  transform: translateX(-28px);
+  filter: blur(4px);
+  transition:
+    opacity   0.85s var(--ease-expo),
+    transform 1.35s var(--ease-expo),
+    filter    1.5s  var(--ease-expo);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Manifest (spec sec 17) — the emotional reset. No scrim, no shader-like
+   gradient, just text floating in deliberate whitespace. */
+#manifest {
+  padding-top: 25vh;
+  padding-bottom: 25vh;
+}
+
+/* Custom cursor (spec sec 15) — Cursor.tsx toggles this on desktop only. */
+body.custom-cursor,
+body.custom-cursor a,
+body.custom-cursor button {
+  cursor: none;
+}
+
+/* Native View Transitions — old exits up + fades, new rises in from below
+   with a clip-path reveal so it feels like the page slides into frame. */
+::view-transition-old(root) {
+  animation: vt-out 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.44s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes vt-out {
+  from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  to   { opacity: 0; transform: translateY(-18px) scale(0.97); filter: blur(3px); }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.99);
+    clip-path: inset(12px 0 0 0 round 4px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0px 0 0 0 round 0px);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/page": "/",
+  "/case-studies/page": "/case-studies",
+  "/contact/page": "/contact",
+  "/about/page": "/about",
+  "/github/page": "/github",
+  "/case-studies/[slug]/page": "/case-studies/[slug]",
+  "/cv/page": "/cv"
+}

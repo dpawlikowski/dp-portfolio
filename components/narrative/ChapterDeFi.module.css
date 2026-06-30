@@ -1,0 +1,66 @@
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin: 42px 0 30px;
+  max-width: 880px;
+}
+
+.flowStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.flowStep::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  right: -2px;
+  width: calc(100% - 96px);
+  height: 1px;
+  background: var(--line);
+  transform: translateX(50%);
+}
+
+.flowStep:last-child::after { display: none; }
+
+.flowCard {
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+  max-width: 120px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 244, 242, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.flowLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  margin-top: 12px;
+  color: var(--ink);
+}
+
+.flowTick {
+  display: block;
+  width: 1px;
+  height: 26px;
+  background: var(--line);
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .flow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 12px;
+  }
+  .flowStep::after { display: none; }
+}

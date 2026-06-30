@@ -1,0 +1,53 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  transition: opacity 0.6s ease, background 0.6s ease;
+}
+
+.black {
+  background: #000;
+}
+
+.seed {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: seedAppear 0.6s ease forwards, seedpulse 1.6s ease-in-out 0.6s infinite;
+}
+
+@keyframes seedAppear {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes seedpulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.9); opacity: 0.35; }
+}
+
+.text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: textAppear 0.6s ease forwards;
+}
+
+@keyframes textAppear {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seed { animation: none; }
+}

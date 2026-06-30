@@ -1,0 +1,15 @@
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  gap: 0.9em;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.idx {
+  color: var(--faint);
+}

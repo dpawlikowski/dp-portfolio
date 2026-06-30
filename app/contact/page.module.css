@@ -1,0 +1,65 @@
+.header {
+  margin-bottom: 64px;
+}
+
+.headline {
+  font-size: clamp(36px, 7vw, 80px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+.linkLabel {
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.linkArrow {
+  font-size: 20px;
+  opacity: 0.4;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.link:hover .linkArrow {
+  opacity: 1;
+  transform: translate(4px, -4px);
+}
+
+.availability {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  line-height: 1.8;
+}

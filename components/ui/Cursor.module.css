@@ -1,0 +1,77 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  margin: -16px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  opacity: 0.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* dual shadow keeps the ring readable on both light and dark backgrounds */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transition: width 0.25s, height 0.25s, margin 0.25s, opacity 0.25s, border-color 0.25s;
+  will-change: transform;
+}
+
+.ringHover {
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  opacity: 0.7;
+  border-color: var(--accent);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.labelVisible {
+  opacity: 1;
+}
+
+.hidden {
+  opacity: 0 !important;
+}
+
+:global(body.is-dark) .dot {
+  background: var(--dark-ink);
+}
+
+:global(body.is-dark) .ring {
+  border-color: var(--dark-ink);
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+  .layer { display: none; }
+}

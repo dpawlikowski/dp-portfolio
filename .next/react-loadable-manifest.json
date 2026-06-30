@@ -1,0 +1,44 @@
+{
+  "components\\audio\\AudioHUDLoader.tsx -> ./AudioHUD": {
+    "id": 2951,
+    "files": [
+      "static/css/94c65f00c05e9957.css",
+      "static/chunks/951.01d180492f0c1126.js"
+    ]
+  },
+  "components\\audio\\useAudioEngine.ts -> tone": {
+    "id": 2920,
+    "files": [
+      "static/chunks/920.9d06f8ef199be95c.js"
+    ]
+  },
+  "components\\narrative\\NarrativeHome.tsx -> ../ui/Preloader": {
+    "id": 7983,
+    "files": [
+      "static/css/d4ba1a7b7e2f9b35.css",
+      "static/chunks/983.ab1463d051937eca.js"
+    ]
+  },
+  "components\\narrative\\NarrativeHome.tsx -> ../webgl/Scene": {
+    "id": 5636,
+    "files": [
+      "static/chunks/b536a0f1.a5a7a0dd9766f82c.js",
+      "static/chunks/bd904a5c.6e036fa1ee2de83a.js",
+      "static/chunks/b79b7286.3aee4c4bd709823e.js",
+      "static/chunks/851.97d7ee2ec10ced10.js",
+      "static/chunks/255.662bc6d48aa0d1d3.js"
+    ]
+  },
+  "node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 5139,
+    "files": [
+      "static/chunks/139.7a5a8e93a21948c1.js"
+    ]
+  },
+  "node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 1646,
+    "files": [
+      "static/chunks/646.f342b7cffc01feb0.js"
+    ]
+  }
+}

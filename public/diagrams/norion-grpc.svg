@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#F5F5F3"/>
+
+  <text x="64" y="64" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="3" fill="#6b6b6b">REAL-TIME ARCHITECTURE · gRPC + WebSocket</text>
+  <text x="64" y="108" font-family="-apple-system, system-ui, sans-serif" font-size="28" font-weight="500" fill="#101010">1000 events/sec · &lt;100ms · Protocol Buffers</text>
+
+  <!-- SERVER SIDE -->
+  <rect x="64" y="160" width="220" height="300" rx="6" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.12)" stroke-width="1.5"/>
+  <text x="174" y="192" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3" fill="#6b6b6b" text-anchor="middle">SERVER</text>
+  <rect x="84" y="208" width="180" height="36" rx="3" fill="none" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+  <text x="174" y="231" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">gRPC service</text>
+  <rect x="84" y="256" width="180" height="36" rx="3" fill="none" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+  <text x="174" y="279" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">WebSocket server</text>
+  <rect x="84" y="304" width="180" height="36" rx="3" fill="none" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+  <text x="174" y="327" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">blockchain node</text>
+  <rect x="84" y="352" width="180" height="36" rx="3" fill="none" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+  <text x="174" y="375" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">order book engine</text>
+  <rect x="84" y="400" width="180" height="36" rx="3" fill="none" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+  <text x="174" y="423" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">AWS / Docker</text>
+
+  <!-- gRPC stream arrow -->
+  <line x1="284" y1="244" x2="420" y2="244" stroke="#2f6bff" stroke-width="2" marker-end="url(#ba)"/>
+  <text x="352" y="234" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">gRPC stream</text>
+  <text x="352" y="258" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">protobuf typed</text>
+
+  <!-- WS arrow -->
+  <line x1="284" y1="320" x2="420" y2="320" stroke="rgba(16,16,16,0.4)" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ba-m)"/>
+  <text x="352" y="312" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">WebSocket</text>
+  <text x="352" y="330" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">secondary market</text>
+
+  <!-- CONNECTION MANAGER -->
+  <rect x="420" y="180" width="180" height="280" rx="6" fill="rgba(47,107,255,0.05)" stroke="#2f6bff" stroke-width="1.5"/>
+  <text x="510" y="214" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2" fill="#2f6bff" text-anchor="middle">SHARED</text>
+  <text x="510" y="234" font-family="-apple-system, system-ui, sans-serif" font-size="15" font-weight="600" fill="#101010" text-anchor="middle">Connection</text>
+  <text x="510" y="254" font-family="-apple-system, system-ui, sans-serif" font-size="15" font-weight="600" fill="#101010" text-anchor="middle">Manager</text>
+  <line x1="440" y1="268" x2="580" y2="268" stroke="rgba(47,107,255,0.2)" stroke-width="1"/>
+  <text x="510" y="292" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">auto-reconnect</text>
+  <text x="510" y="310" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">invisible to user</text>
+  <text x="510" y="336" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">backpressure</text>
+  <text x="510" y="354" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">handled</text>
+  <text x="510" y="390" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">1 connection</text>
+  <text x="510" y="408" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">both channels</text>
+
+  <!-- Arrow to React State -->
+  <line x1="600" y1="310" x2="660" y2="310" stroke="#101010" stroke-width="1.5" marker-end="url(#ba)"/>
+
+  <!-- REACT STATE -->
+  <rect x="660" y="160" width="200" height="300" rx="6" fill="none" stroke="rgba(16,16,16,0.12)" stroke-width="1.5"/>
+  <text x="760" y="194" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3" fill="#6b6b6b" text-anchor="middle">REACT STATE</text>
+  <rect x="680" y="210" width="160" height="40" rx="3" fill="rgba(47,107,255,0.07)" stroke="rgba(47,107,255,0.2)" stroke-width="1"/>
+  <text x="760" y="235" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">prices (live)</text>
+  <rect x="680" y="260" width="160" height="40" rx="3" fill="rgba(47,107,255,0.07)" stroke="rgba(47,107,255,0.2)" stroke-width="1"/>
+  <text x="760" y="285" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">order book</text>
+  <rect x="680" y="310" width="160" height="40" rx="3" fill="rgba(47,107,255,0.07)" stroke="rgba(47,107,255,0.2)" stroke-width="1"/>
+  <text x="760" y="335" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">portfolio values</text>
+  <rect x="680" y="360" width="160" height="40" rx="3" fill="rgba(47,107,255,0.07)" stroke="rgba(47,107,255,0.2)" stroke-width="1"/>
+  <text x="760" y="385" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">tx queue</text>
+  <rect x="680" y="410" width="160" height="28" rx="3" fill="none" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="760" y="429" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">no REST polling</text>
+
+  <!-- Arrow to UI -->
+  <line x1="860" y1="310" x2="920" y2="310" stroke="#101010" stroke-width="1.5" marker-end="url(#ba)"/>
+
+  <!-- UI VIEWS -->
+  <rect x="920" y="160" width="296" height="300" rx="6" fill="none" stroke="rgba(16,16,16,0.12)" stroke-width="1.5"/>
+  <text x="1068" y="194" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3" fill="#6b6b6b" text-anchor="middle">UI · NORION PLATFORM</text>
+  <rect x="940" y="210" width="256" height="36" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="1068" y="233" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">Trading dashboard</text>
+  <rect x="940" y="256" width="256" height="36" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="1068" y="279" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">Token issuance flow</text>
+  <rect x="940" y="302" width="256" height="36" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="1068" y="325" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">NFT portfolio manager</text>
+  <rect x="940" y="348" width="256" height="36" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="1068" y="371" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">Crypto wallet UI</text>
+  <rect x="940" y="394" width="256" height="36" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="1068" y="417" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">Smart contract signing</text>
+
+  <!-- STATS -->
+  <line x1="64" y1="580" x2="1216" y2="580" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+  <text x="200" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#2f6bff" text-anchor="middle">&lt;100ms</text>
+  <text x="200" y="650" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">END-TO-END LATENCY</text>
+  <text x="480" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">1,000/s</text>
+  <text x="480" y="650" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">MARKET EVENTS</text>
+  <text x="760" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">gRPC</text>
+  <text x="760" y="650" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">REPLACING REST POLLING</text>
+  <text x="1040" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">1 eng</text>
+  <text x="1040" y="650" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">FULL STACK OWNERSHIP</text>
+
+  <line x1="340" y1="592" x2="340" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <line x1="620" y1="592" x2="620" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <line x1="880" y1="592" x2="880" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+
+  <defs>
+    <marker id="ba" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#101010"/>
+    </marker>
+    <marker id="ba-m" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="rgba(16,16,16,0.4)"/>
+    </marker>
+  </defs>
+</svg>

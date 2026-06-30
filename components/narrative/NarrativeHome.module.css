@@ -1,0 +1,63 @@
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.scrollcue {
+  position: fixed;
+  left: var(--pad);
+  bottom: var(--pad);
+  z-index: 5;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  transition: opacity 0.5s ease;
+}
+
+.bar {
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: var(--ink);
+  animation: cue 2.2s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0%        { top: -40%; }
+  60%, 100% { top: 100%; }
+}
+
+.hudWrap {
+  position: fixed;
+  right: var(--pad);
+  /* AudioHUD button (~34px) + gap (12px) sits below at bottom: var(--pad).
+     Stack MotionToggle + HUD above it so they never overlap. */
+  bottom: calc(var(--pad) + 46px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar::after { animation: none; top: 50%; }
+  .scrollcue  { display: none; }
+}

@@ -1,0 +1,24 @@
+:root {
+  --bg:     #F5F5F3;
+  --ink:    #101010;
+  --muted:  #6b6b6b;
+  --faint:  #b9b9b6;
+  --line:   rgba(16, 16, 16, 0.15);
+  --accent: #2f6bff;
+
+  --sans: var(--font-sans), "Satoshi", "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --maxw: 1180px;
+  --pad:  clamp(20px, 5vw, 64px);
+
+  /* motion: two signatures — narrative (slow, "expensive") vs UI feedback (snappy) */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* gaming dark mode overrides (applied via .is-dark on <body>) */
+  --dark-bg:   #0B0F1A;
+  --dark-ink:  #EDEFF6;
+  --dark-muted: #9aa3b5;
+  --dark-line:  rgba(237, 239, 246, 0.18);
+}

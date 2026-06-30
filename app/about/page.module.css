@@ -1,0 +1,130 @@
+.header {
+  margin-bottom: 64px;
+}
+
+.headline {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+.subhead {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.stats {
+  display: flex;
+  gap: clamp(32px, 6vw, 80px);
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+.bio {
+  font-size: clamp(17px, 1.8vw, 22px);
+  max-width: 54ch;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 72px;
+}
+
+.stack {
+  margin-bottom: 72px;
+}
+
+.stackTitle {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.stackGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.stackCat {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.stackList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stackList li {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Spec sec 14 — buttons "barely exist": outline only, a faint hover
+   tint, never a solid fill. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 1px;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn:hover {
+  background: rgba(16, 16, 16, 0.05);
+  border-color: var(--ink);
+}
+
+.btnGhost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btnGhost:hover {
+  background: rgba(16, 16, 16, 0.05);
+  border-color: var(--ink);
+}
+
+:global(body.is-dark) .btn,
+:global(body.is-dark) .btnGhost {
+  color: var(--dark-ink);
+  border-color: var(--dark-line);
+}
+
+:global(body.is-dark) .btn:hover,
+:global(body.is-dark) .btnGhost:hover {
+  background: rgba(237, 239, 246, 0.08);
+  border-color: var(--dark-ink);
+}
+
+@media (max-width: 720px) {
+  .stackGrid { grid-template-columns: repeat(2, 1fr); }
+}
