@@ -57,7 +57,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     url: "https://www.wolterskluwer.com/en/solutions/one",
     screenshots: [
-      { src: "/diagrams/wk-migration.svg", caption: "Migration architecture — AngularJS modules replaced by React components one-by-one with a shared API layer handling US and EU divergence" },
+      { src: "/diagrams/wk-migration.svg", caption: "Migration architecture — AngularJS modules replaced by React components one at a time, shared API layer handling US and EU divergence" },
     ],
   },
   {
@@ -94,9 +94,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     url: "https://onairentertainment.com/",
     screenshots: [
-      { src: "https://www.livecasinocomparer.com/wp-content/uploads/2021/11/full-playing-view-of-on-air-blackjack.jpg", caption: "OnAir Live Blackjack — Canvas UI, MobX state, 60fps rendering" },
-      { src: "https://www.livecasinocomparer.com/wp-content/uploads/2022/02/on-air-roulette-wheel.jpg", caption: "OnAir Live Roulette — WebSocket-synced bet state, deployed to Betsson & Betway" },
-      { src: "https://www.livecasinocomparer.com/wp-content/uploads/2024/05/onair-majestic-wheelshow.jpg", caption: "OnAir Majestic Wheelshow — game show format, SVG animation at frame rate" },
+      { src: "/diagrams/gaming-render-pipeline.svg", caption: "Render pipeline — Canvas + SVG driven directly from MobX at 60fps, bypassing React reconciler; WebSocket state batched per frame" },
     ],
   },
   {
@@ -171,10 +169,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     url: "https://synerise.com/products/basemodel",
     screenshots: [
-      { src: "https://storage.ghost.io/c/d6/63/d663d39b-90f2-452a-ac9f-05a6d103fde7/content/images/2023/01/fit_config.png", caption: "BaseModel — fit phase configuration UI, built with Colloid design system" },
-      { src: "https://storage.ghost.io/c/d6/63/d663d39b-90f2-452a-ac9f-05a6d103fde7/content/images/2023/01/interpret.png", caption: "BaseModel — interpretability module showing per-feature contribution for model transparency" },
-      { src: "https://storage.ghost.io/c/d6/63/d663d39b-90f2-452a-ac9f-05a6d103fde7/content/images/2023/10/6502dbd6f78a10f197b53072_MicrosoftTeams-image--49-.png", caption: "BaseModel benchmark — performance vs leading research organisations across multiple domains" },
-      { src: "https://storage.ghost.io/c/d6/63/d663d39b-90f2-452a-ac9f-05a6d103fde7/content/images/2023/01/MicrosoftTeams-image--25-.png", caption: "Cleora processing speed at scale — the graph embedding layer powering BaseModel's behavioral model" },
+      { src: "/diagrams/basemodel-platform-architecture.svg", caption: "Platform architecture — NX monorepo with 3 isolated team workspaces sharing one Colloid version and one TanStack Query data layer" },
+      { src: "/diagrams/basemodel-colloid-ds.svg", caption: "Colloid design system — tokens → typed components → Storybook docs, consumed by all 3 product surfaces to enforce one consistent look" },
     ],
   },
 ];

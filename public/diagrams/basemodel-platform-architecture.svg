@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#F5F5F3"/>
+
+  <text x="64" y="64" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="3" fill="#6b6b6b">PLATFORM ARCHITECTURE · NX MONOREPO · 3 TEAMS</text>
+  <text x="64" y="108" font-family="-apple-system, system-ui, sans-serif" font-size="28" font-weight="500" fill="#101010">BaseModel — 1B+ decisions/day · Colloid design system</text>
+
+  <!-- NX Monorepo outer -->
+  <rect x="64" y="148" width="1152" height="340" rx="6" fill="none" stroke="rgba(16,16,16,0.10)" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="88" y="172" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3" fill="#6b6b6b">NX MONOREPO</text>
+
+  <!-- Team A -->
+  <rect x="88" y="184" width="300" height="284" rx="4" fill="rgba(47,107,255,0.04)" stroke="rgba(47,107,255,0.18)" stroke-width="1.5"/>
+  <text x="238" y="210" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2" fill="#2f6bff" text-anchor="middle">TEAM A · BASEMODEL CORE</text>
+  <rect x="108" y="224" width="260" height="32" rx="3" fill="rgba(47,107,255,0.07)" stroke="rgba(47,107,255,0.15)" stroke-width="1"/>
+  <text x="238" y="245" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">apps/basemodel</text>
+  <rect x="108" y="266" width="260" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="238" y="285" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">TanStack Query → ML endpoints</text>
+  <rect x="108" y="304" width="260" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="238" y="323" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">fit / predict / interpret views</text>
+  <rect x="108" y="342" width="260" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="238" y="361" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">streaming output polling</text>
+  <rect x="108" y="380" width="260" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="238" y="399" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">campaign management</text>
+  <rect x="108" y="418" width="128" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="172" y="437" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">Next.js 14</text>
+  <rect x="244" y="418" width="124" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="306" y="437" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">Playwright E2E</text>
+
+  <!-- Team B -->
+  <rect x="408" y="184" width="280" height="284" rx="4" fill="rgba(16,16,16,0.02)" stroke="rgba(16,16,16,0.10)" stroke-width="1.5"/>
+  <text x="548" y="210" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">TEAM B · ANALYTICS</text>
+  <rect x="428" y="224" width="240" height="32" rx="3" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="548" y="245" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">apps/analytics</text>
+  <rect x="428" y="266" width="240" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="548" y="285" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">event stream dashboards</text>
+  <rect x="428" y="304" width="240" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="548" y="323" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">segmentation explorer</text>
+  <rect x="428" y="342" width="240" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="548" y="361" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">funnel analysis</text>
+  <rect x="428" y="418" width="120" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="488" y="437" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">Vite</text>
+  <rect x="556" y="418" width="112" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="612" y="437" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">Playwright E2E</text>
+
+  <!-- Team C -->
+  <rect x="708" y="184" width="280" height="284" rx="4" fill="rgba(16,16,16,0.02)" stroke="rgba(16,16,16,0.10)" stroke-width="1.5"/>
+  <text x="848" y="210" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">TEAM C · INTEGRATIONS</text>
+  <rect x="728" y="224" width="240" height="32" rx="3" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="848" y="245" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">apps/integrations</text>
+  <rect x="728" y="266" width="240" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="848" y="285" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">API connector UI</text>
+  <rect x="728" y="304" width="240" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="848" y="323" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">webhook configuration</text>
+  <rect x="728" y="342" width="240" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="848" y="361" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">data pipeline monitoring</text>
+  <rect x="728" y="418" width="120" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="788" y="437" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">Vite</text>
+  <rect x="856" y="418" width="112" height="28" rx="3" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.07)" stroke-width="1"/>
+  <text x="912" y="437" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">Playwright E2E</text>
+
+  <!-- Colloid -->
+  <rect x="1008" y="184" width="192" height="284" rx="4" fill="rgba(47,107,255,0.06)" stroke="rgba(47,107,255,0.25)" stroke-width="1.5"/>
+  <text x="1104" y="210" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2" fill="#2f6bff" text-anchor="middle">COLLOID</text>
+  <text x="1104" y="232" font-family="-apple-system, system-ui, sans-serif" font-size="15" font-weight="600" fill="#101010" text-anchor="middle">Design System</text>
+  <text x="1104" y="252" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">open-source</text>
+  <line x1="1024" y1="264" x2="1184" y2="264" stroke="rgba(47,107,255,0.15)" stroke-width="1"/>
+  <rect x="1024" y="280" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.15)" stroke-width="1"/>
+  <text x="1104" y="299" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">Storybook docs</text>
+  <rect x="1024" y="318" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.15)" stroke-width="1"/>
+  <text x="1024" y="318" font-family="IBM Plex Mono, monospace"/>
+  <text x="1104" y="337" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">typed components</text>
+  <rect x="1024" y="356" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.15)" stroke-width="1"/>
+  <text x="1104" y="375" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">design tokens</text>
+  <rect x="1024" y="394" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.15)" stroke-width="1"/>
+  <text x="1104" y="413" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">shared across 3 apps</text>
+  <text x="1104" y="454" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">1 version</text>
+  <text x="1104" y="470" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">one product feel</text>
+
+  <!-- TanStack Query layer -->
+  <rect x="64" y="508" width="924" height="52" rx="4" fill="rgba(47,107,255,0.05)" stroke="rgba(47,107,255,0.15)" stroke-width="1.5"/>
+  <text x="526" y="532" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#2f6bff" text-anchor="middle">TANSTACK QUERY · shared data layer · typed cache · streaming ML outputs · consistent across all 3 apps</text>
+  <text x="526" y="550" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">replaces ad-hoc fetch patterns · stale-while-revalidate · no duplicated server state</text>
+
+  <!-- STATS -->
+  <line x1="64" y1="580" x2="1216" y2="580" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+  <text x="200" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">1B+</text>
+  <text x="200" y="648" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">DECISIONS / DAY</text>
+
+  <text x="450" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#2f6bff" text-anchor="middle">3</text>
+  <text x="450" y="648" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">TEAMS, ONE CODEBASE</text>
+
+  <text x="700" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">Open</text>
+  <text x="700" y="648" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">COLLOID DESIGN SYSTEM</text>
+
+  <text x="1000" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">$120M</text>
+  <text x="1000" y="648" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">COMPANY VALUATION</text>
+
+  <line x1="330" y1="592" x2="330" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <line x1="580" y1="592" x2="580" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <line x1="840" y1="592" x2="840" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+</svg>

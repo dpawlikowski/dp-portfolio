@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#F5F5F3"/>
+
+  <text x="64" y="64" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="3" fill="#6b6b6b">COLLOID DESIGN SYSTEM · STORYBOOK · OPEN SOURCE</text>
+  <text x="64" y="108" font-family="-apple-system, system-ui, sans-serif" font-size="28" font-weight="500" fill="#101010">Design tokens → Components → 3 product surfaces</text>
+
+  <!-- Tokens column -->
+  <rect x="64" y="160" width="200" height="360" rx="6" fill="rgba(47,107,255,0.05)" stroke="rgba(47,107,255,0.2)" stroke-width="1.5"/>
+  <text x="164" y="190" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3" fill="#2f6bff" text-anchor="middle">LAYER 1</text>
+  <text x="164" y="212" font-family="-apple-system, system-ui, sans-serif" font-size="16" font-weight="600" fill="#101010" text-anchor="middle">Design Tokens</text>
+  <line x1="84" y1="224" x2="244" y2="224" stroke="rgba(47,107,255,0.12)" stroke-width="1"/>
+  <rect x="84" y="238" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.12)" stroke-width="1"/>
+  <text x="164" y="257" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">color</text>
+  <rect x="84" y="276" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.12)" stroke-width="1"/>
+  <text x="164" y="295" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">typography</text>
+  <rect x="84" y="314" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.12)" stroke-width="1"/>
+  <text x="164" y="333" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">spacing</text>
+  <rect x="84" y="352" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.12)" stroke-width="1"/>
+  <text x="164" y="371" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">shadows</text>
+  <rect x="84" y="390" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.12)" stroke-width="1"/>
+  <text x="164" y="409" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">motion</text>
+  <rect x="84" y="428" width="160" height="28" rx="3" fill="rgba(47,107,255,0.08)" stroke="rgba(47,107,255,0.12)" stroke-width="1"/>
+  <text x="164" y="447" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f6bff" text-anchor="middle">breakpoints</text>
+  <text x="164" y="500" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">TypeScript const</text>
+  <text x="164" y="516" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">+ CSS custom props</text>
+
+  <!-- Arrow -->
+  <line x1="264" y1="340" x2="330" y2="340" stroke="#101010" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Components column -->
+  <rect x="330" y="160" width="260" height="360" rx="6" fill="rgba(16,16,16,0.03)" stroke="rgba(16,16,16,0.12)" stroke-width="1.5"/>
+  <text x="460" y="190" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3" fill="#6b6b6b" text-anchor="middle">LAYER 2</text>
+  <text x="460" y="212" font-family="-apple-system, system-ui, sans-serif" font-size="16" font-weight="600" fill="#101010" text-anchor="middle">Component Library</text>
+  <line x1="350" y1="224" x2="570" y2="224" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <rect x="350" y="238" width="220" height="28" rx="3" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="460" y="257" font-family="IBM Plex Mono, monospace" font-size="10" fill="#101010" text-anchor="middle">Button · Input · Select</text>
+  <rect x="350" y="276" width="220" height="28" rx="3" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="460" y="295" font-family="IBM Plex Mono, monospace" font-size="10" fill="#101010" text-anchor="middle">Table · DataGrid</text>
+  <rect x="350" y="314" width="220" height="28" rx="3" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="460" y="333" font-family="IBM Plex Mono, monospace" font-size="10" fill="#101010" text-anchor="middle">Chart · Metric card</text>
+  <rect x="350" y="352" width="220" height="28" rx="3" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="460" y="371" font-family="IBM Plex Mono, monospace" font-size="10" fill="#101010" text-anchor="middle">Modal · Drawer · Toast</text>
+  <rect x="350" y="390" width="220" height="28" rx="3" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="460" y="409" font-family="IBM Plex Mono, monospace" font-size="10" fill="#101010" text-anchor="middle">Form · Validation</text>
+  <rect x="350" y="428" width="220" height="28" rx="3" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="460" y="447" font-family="IBM Plex Mono, monospace" font-size="10" fill="#101010" text-anchor="middle">Layout primitives</text>
+  <text x="460" y="494" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">Storybook 7 · typed props</text>
+  <text x="460" y="510" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">a11y tests built in</text>
+
+  <!-- Arrow -->
+  <line x1="590" y1="340" x2="660" y2="340" stroke="#101010" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Storybook -->
+  <rect x="660" y="160" width="200" height="200" rx="6" fill="rgba(16,16,16,0.02)" stroke="rgba(16,16,16,0.08)" stroke-width="1.5"/>
+  <text x="760" y="190" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3" fill="#6b6b6b" text-anchor="middle">LAYER 3</text>
+  <text x="760" y="212" font-family="-apple-system, system-ui, sans-serif" font-size="16" font-weight="600" fill="#101010" text-anchor="middle">Storybook Docs</text>
+  <line x1="680" y1="224" x2="840" y2="224" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <text x="760" y="254" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">live playground</text>
+  <text x="760" y="278" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">auto-generated from</text>
+  <text x="760" y="296" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">TypeScript props</text>
+  <text x="760" y="330" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b" text-anchor="middle">visual regression CI</text>
+
+  <!-- Arrow to products -->
+  <line x1="860" y1="260" x2="940" y2="260" stroke="#101010" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="860" y1="340" x2="940" y2="340" stroke="rgba(16,16,16,0.3)" stroke-width="1" marker-end="url(#arr-m)" stroke-dasharray="4,3"/>
+  <line x1="860" y1="420" x2="940" y2="420" stroke="rgba(16,16,16,0.3)" stroke-width="1" marker-end="url(#arr-m)" stroke-dasharray="4,3"/>
+
+  <!-- Product surfaces -->
+  <rect x="940" y="200" width="296" height="52" rx="4" fill="rgba(47,107,255,0.06)" stroke="rgba(47,107,255,0.2)" stroke-width="1.5"/>
+  <text x="1088" y="228" font-family="-apple-system, system-ui, sans-serif" font-size="14" font-weight="500" fill="#101010" text-anchor="middle">BaseModel Core</text>
+  <text x="1088" y="244" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2f6bff" text-anchor="middle">fit · predict · interpret · campaigns</text>
+
+  <rect x="940" y="312" width="296" height="52" rx="4" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.10)" stroke-width="1.5"/>
+  <text x="1088" y="340" font-family="-apple-system, system-ui, sans-serif" font-size="14" font-weight="500" fill="#101010" text-anchor="middle">Analytics</text>
+  <text x="1088" y="356" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">segments · funnels · event streams</text>
+
+  <rect x="940" y="392" width="296" height="52" rx="4" fill="rgba(16,16,16,0.04)" stroke="rgba(16,16,16,0.10)" stroke-width="1.5"/>
+  <text x="1088" y="420" font-family="-apple-system, system-ui, sans-serif" font-size="14" font-weight="500" fill="#101010" text-anchor="middle">Integrations</text>
+  <text x="1088" y="436" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle">APIs · webhooks · pipeline monitoring</text>
+
+  <!-- One product feel label -->
+  <line x1="1236" y1="200" x2="1236" y2="444" stroke="rgba(16,16,16,0.12)" stroke-width="1.5"/>
+  <text x="1248" y="322" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b6b6b" text-anchor="middle" transform="rotate(90,1248,322)">one product look &amp; feel</text>
+
+  <!-- STATS -->
+  <line x1="64" y1="580" x2="1216" y2="580" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+  <text x="200" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#2f6bff" text-anchor="middle">3</text>
+  <text x="200" y="648" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">APPS, ONE DS</text>
+
+  <text x="460" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">Open</text>
+  <text x="460" y="648" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">SOURCE ON GITHUB</text>
+
+  <text x="760" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">0</text>
+  <text x="760" y="648" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">STYLE DRIFT INCIDENTS</text>
+
+  <text x="1060" y="622" font-family="-apple-system, system-ui, sans-serif" font-size="36" font-weight="600" fill="#101010" text-anchor="middle">TS strict</text>
+  <text x="1060" y="648" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2" fill="#6b6b6b" text-anchor="middle">TYPED COMPONENT API</text>
+
+  <line x1="330" y1="592" x2="330" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <line x1="620" y1="592" x2="620" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+  <line x1="900" y1="592" x2="900" y2="660" stroke="rgba(16,16,16,0.08)" stroke-width="1"/>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#101010"/>
+    </marker>
+    <marker id="arr-m" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="rgba(16,16,16,0.35)"/>
+    </marker>
+  </defs>
+</svg>
